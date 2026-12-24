@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Oval Labs: live and new, side by side</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.4 system-ui,sans-serif;background:#1b1b1b;color:#f2f2f2;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px}
+button,a.b{font:inherit;color:inherit;background:#2c2c2c;border:1px solid #444;border-radius:99px;padding:6px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:#ff9a52;border-color:#ff9a52;color:#111}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px 10px;min-height:0}
+section{display:flex;flex-direction:column;min-width:0;min-height:0}
+h2{font-size:13px;display:flex;justify-content:space-between;padding:0 4px 6px}
+h2 a{color:#ffb27d}
+.view{flex:1;position:relative;overflow:hidden;background:#fff;border-radius:8px}
+iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+body.phone .view{width:100%;max-width:390px;align-self:center}
+</style></head><body>
+<header><strong>Oval Labs: compare</strong>
+<span><button id="d" aria-pressed="true">Computer view</button> <button id="p" aria-pressed="false">Phone view</button> <button id="r">Reload both</button></span></header>
+<main>
+<section><h2>Live now (ovallabs.org) <a href="https://ovallabs.org/" target="_blank" rel="noopener">Open full</a></h2><div class="view"><iframe src="https://ovallabs.org/" title="Live website"></iframe></div></section>
+<section><h2>New version <a href="./" target="_blank" rel="noopener">Open full</a></h2><div class="view"><iframe src="./" title="New version"></iframe></div></section>
+</main>
+<script>
+let width=1280;
+function fit(){document.querySelectorAll('.view').forEach(v=>{const f=v.querySelector('iframe'),s=v.clientWidth/width;f.style.width=width+'px';f.style.height=v.clientHeight/s+'px';f.style.transform='scale('+s+')'})}
+function mode(phone){width=phone?390:1280;document.body.classList.toggle('phone',phone);d.setAttribute('aria-pressed',!phone);p.setAttribute('aria-pressed',phone);fit()}
+const d=document.getElementById('d'),p=document.getElementById('p');
+d.onclick=()=>mode(false);p.onclick=()=>mode(true);
+document.getElementById('r').onclick=()=>document.querySelectorAll('iframe').forEach(f=>f.src=f.getAttribute('src'));
+addEventListener('resize',fit);mode(innerWidth<700);
+</script></body></html>
